@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Social Media Analytics</title>
+
+<script>
+
+function searchData(){
+
+let value = document.getElementById("search").value
+
+fetch("/search?q=" + value)
+.then(res => res.json())
+.then(data => {
+
+document.getElementById("table").innerHTML = data.table
+document.getElementById("users").innerText = data.users
+document.getElementById("avg").innerText = data.avg
+
+// refresh graphs
+document.getElementById("bar").src = "/static/bar.png?" + data.time
+document.getElementById("pie").src = "/static/pie.png?" + data.time
+document.getElementById("scatter").src = "/static/scatter.png?" + data.time
+document.getElementById("line").src = "/static/line.png?" + data.time
+
+})
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>Social Media Analytics Dashboard</h1>
+
+<input type="text" id="search" placeholder="Search user or platform"
+onkeyup="searchData()">
+
+<h3>Total Users: <span id="users">{{user_count}}</span></h3>
+<h3>Average Time: <span id="avg">{{avg_time}}</span></h3>
+
+<h2>Graphs</h2>
+
+<img id="bar" src="/static/bar.png" width="400">
+<img id="pie" src="/static/pie.png" width="400">
+<br><br>
+<img id="scatter" src="/static/scatter.png" width="400">
+<img id="line" src="/static/line.png" width="400">
+
+<h2>Data</h2>
+
+<div id="table">
+{{ table | safe }}
+</div>
+
+</body>
+</html>
